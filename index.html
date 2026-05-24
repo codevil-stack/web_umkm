@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RuangMakan - Rasa Juara</title>
+
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            elms: ['Poppins', 'sans-serif'] // Disamakan agar sinkron, atau ganti sesuai font elms lo
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Styling tambahan untuk tombol level pedas yang aktif */
+    .level-btn {
+      @apply border px-4 py-2 rounded-xl text-sm transition-all duration-200 font-medium;
+    }
+
+    .level-btn.active {
+      @apply bg-orange-500 text-white border-orange-500 shadow-md shadow-orange-100;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-zinc-800 font-sans antialiased selection:bg-orange-100 selection:text-orange-600">
+
+  <header class="fixed w-full bg-white/80 backdrop-blur border-b z-50">
+  <div class="max-w-6xl mx-auto flex justify-between items-center px-6 py-4">
+    <h1 class="font-bold text-2xl font-elms flex items-center gap-1.5">
+      Ruang<span class="text-orange-500">Makan</span> 🍱
+    </h1>
+
+    <nav class="hidden md:flex gap-8 text-sm font-medium text-zinc-600">
+      <a href="#" class="hover:text-orange-500 transition">Home</a>
+      <a href="#menu" class="hover:text-orange-500 transition">Menu</a>
+      <a href="#promo" class="hover:text-orange-500 transition">Promo</a>
+      <a href="#about" class="hover:text-orange-500 transition">Tentang</a>
+    </nav>
+
+    <div class="flex items-center">
+      <button onclick="openCart()" class="relative bg-zinc-50 hover:bg-orange-50 p-2.5 rounded-xl border border-zinc-200/60 transition duration-200 group active:scale-95 flex items-center justify-center">
+        <span class="text-lg transition-transform group-hover:scale-110">🛍️</span>
+
+        <span id="navbarCartCount" class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] font-black w-5 h-5 flex items-center justify-center rounded-full border border-white shadow-sm">
+          0
+        </span>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+  <section class="pt-36 pb-20 px-6 relative overflow-hidden bg-gradient-to-b from-amber-50/50 to-white">
+    <div class="absolute top-0 right-0 w-1/3 h-full bg-orange-500/5 pointer-events-none hidden md:block"></div>
+
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center relative">
+      <div>
+        <p class="text-xs font-bold text-orange-600 mb-4 tracking-wider uppercase bg-orange-100/60 inline-block px-3 py-1.5 rounded-lg"
+          data-aos="fade-up" data-aos-delay="200">
+          🔥 Masak Fresh Setiap Hari • Halal
+        </p>
+
+        <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-900 leading-[1.15]" data-aos="fade-up"
+          data-aos-delay="400">
+          Makan Enak Gak Pake Ribet, <br>
+          <span class="text-orange-500 font-serif italic font-normal">Pesan Langsung Siap Antar!</span>
+        </h2>
+
+        <p class="mt-4 text-zinc-600 max-w-md leading-relaxed text-base" data-aos="fade-up" data-aos-delay="600">
+          Bumbu meresap, porsi ngenyangin, dan pedasnya mantap. Tinggal pilih menu favorit kamu hari ini, checkout lewat
+          WA, dan tunggu kurir ketuk pintu rumahmu.
+        </p>
+
+        <div data-aos="fade-up" data-aos-delay="800" class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#menu"
+            class="bg-orange-500 text-white px-8 py-3.5 rounded-xl text-sm font-semibold hover:bg-orange-600 hover:scale-[1.02] active:scale-[0.98] transition duration-200 shadow-md shadow-orange-500/10">
+            Mulai Pilih Menu
+          </a>
+          <a href="#how-to-order"
+            class="text-sm font-medium text-zinc-600 hover:text-orange-500 px-4 py-2 transition duration-200">
+            Cara Order →
+          </a>
+        </div>
+      </div>
+
+      <div data-aos="fade-up" class="relative mt-4 md:mt-0">
+        <div class="overflow-hidden rounded-2xl shadow-lg border border-zinc-100 bg-zinc-50">
+          <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092"
+            class="w-full h-[320px] md:h-[420px] object-cover hover:scale-105 transition duration-500 ease-out">
+        </div>
+
+        <div
+          class="absolute -bottom-4 -left-4 bg-white border border-zinc-100 p-3.5 rounded-xl shadow-lg flex items-center gap-3 max-w-[200px]"
+          data-aos="zoom-in" data-aos-delay="900">
+          <span class="text-2xl">⭐</span>
+          <div>
+            <p class="text-xs font-bold text-zinc-900 leading-tight">Rasa Juara!</p>
+            <p class="text-[10px] text-zinc-400 mt-0.5">Rating 4.9 dari ratusan orderan lokalan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section id="menu" class="py-24 px-4 sm:px-6 bg-zinc-50/50">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-12" data-aos="fade-up">
+      <div>
+        <span class="text-xs font-bold text-orange-600 uppercase tracking-widest bg-orange-50 px-2.5 py-1 rounded-md">
+          Daftar Kuliner
+        </span>
+        <h3 class="text-3xl font-black tracking-tight text-zinc-900 mt-2.5">
+          Mau Makan <span class="text-orange-500 font-serif italic font-normal">Apa Hari Ini?</span>
+        </h3>
+      </div>
+      <p class="text-xs text-zinc-400 max-w-xs sm:text-right leading-relaxed">
+        *Klik langsung pada menu untuk mengatur level pedas dan jumlah porsi sebelum masuk keranjang.
+      </p>
+    </div>
+
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+
+        <div class="col-span-2 md:col-span-1 group relative overflow-hidden rounded-3xl shadow-md cursor-pointer h-[280px] sm:h-[340px] md:h-full min-h-[320px] md:min-h-[420px] border border-zinc-100 flex flex-col justify-end p-5 sm:p-6"
+          data-aos="fade-up" onclick="openModal('Baso Mangprang', 11000, 'img/menu/baso.webp', true)">
+
+          <img src="img/menu/baso.webp" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500 ease-out">
+          <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent"></div>
+
+          <div class="absolute top-4 left-4 flex gap-2 z-10">
+            <span class="bg-red-500 text-white text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-xl shadow">⭐ Best Seller</span>
+            <span class="bg-orange-500 text-white text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-xl shadow">🌶️ Pedas</span>
+          </div>
+
+          <div class="relative z-10 text-white">
+            <span class="text-[10px] font-bold text-orange-400 uppercase tracking-widest block mb-1">Rekomendasi Utama</span>
+            <h4 class="text-xl sm:text-2xl font-black tracking-tight leading-tight">Baso Mangprang</h4>
+            <p class="text-base sm:text-lg font-extrabold text-orange-400 mt-1">Rp11.000</p>
+            <div class="mt-4 bg-white/20 backdrop-blur-md text-white text-center py-2.5 rounded-xl text-xs font-bold group-hover:bg-orange-500 group-hover:border-orange-500 border border-white/10 transition duration-300">
+              + Tambah Porsi
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-2 md:col-span-2 grid grid-cols-2 gap-3 sm:gap-6">
+
+          <div class="group border border-zinc-100 rounded-2xl p-2 sm:p-3 shadow-sm hover:shadow-md transition duration-300 cursor-pointer bg-white flex flex-col justify-between"
+            data-aos="fade-up" data-aos-delay="100" onclick="openModal('Ayam Geprek Mamat Auk Totot', 18000, 'img/menu/ayamgeprek.webp', true)">
+            <div>
+              <div class="overflow-hidden rounded-xl h-28 sm:h-40 bg-zinc-50 relative">
+                <img src="img/menu/ayamgeprek.webp" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <span class="absolute top-2 right-2 bg-zinc-900/80 backdrop-blur-sm text-orange-400 text-[9px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md">🌶️ Set Level</span>
+              </div>
+              <div class="mt-2 px-0.5">
+                <h4 class="font-bold text-zinc-900 group-hover:text-orange-500 transition text-xs sm:text-base line-clamp-1">Ayam Geprek Mamat</h4>
+                <p class="text-xs sm:text-sm font-extrabold text-orange-500 mt-0.5">Rp18.000</p>
+              </div>
+            </div>
+            <div class="mt-3">
+              <button class="w-full bg-zinc-50 group-hover:bg-orange-500 group-hover:text-white text-zinc-600 py-2 rounded-xl text-xs font-bold transition duration-200 text-center">
+                + Beli
+              </button>
+            </div>
+          </div>
+
+          <div class="group border border-zinc-100 rounded-2xl p-2 sm:p-3 shadow-sm hover:shadow-md transition duration-300 cursor-pointer bg-white flex flex-col justify-between"
+            data-aos="fade-up" data-aos-delay="200" onclick="openModal('Ramen Ichiraku Rasengan', 20000, 'img/menu/ramen.webp', true)">
+            <div>
+              <div class="overflow-hidden rounded-xl h-28 sm:h-40 bg-zinc-50 relative">
+                <img src="img/menu/ramen.webp" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <span class="absolute top-2 right-2 bg-zinc-900/80 backdrop-blur-sm text-orange-400 text-[9px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md">🍜 Kuah Mantap</span>
+              </div>
+              <div class="mt-2 px-0.5">
+                <h4 class="font-bold text-zinc-900 group-hover:text-orange-500 transition text-xs sm:text-base line-clamp-1">Ramen Ichiraku</h4>
+                <p class="text-xs sm:text-sm font-extrabold text-orange-500 mt-0.5">Rp20.000</p>
+              </div>
+            </div>
+            <div class="mt-3">
+              <button class="w-full bg-zinc-50 group-hover:bg-orange-500 group-hover:text-white text-zinc-600 py-2 rounded-xl text-xs font-bold transition duration-200 text-center">
+                + Beli
+              </button>
+            </div>
+          </div>
+
+          <div class="group border border-zinc-100 rounded-2xl p-2 sm:p-3 shadow-sm hover:shadow-md transition duration-300 cursor-pointer bg-white flex flex-col justify-between"
+            data-aos="fade-up" data-aos-delay="300" onclick="openModal('Dimsum bukan Dishub', 20000, 'img/menu/dimsum.webp', true)">
+            <div>
+              <div class="overflow-hidden rounded-xl h-28 sm:h-40 bg-zinc-50 relative">
+                <img src="img/menu/dimsum.webp" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <span class="absolute top-2 right-2 bg-zinc-900/80 backdrop-blur-sm text-orange-400 text-[9px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md">🥟 Isi 4 Pcs</span>
+              </div>
+              <div class="mt-2 px-0.5">
+                <h4 class="font-bold text-zinc-900 group-hover:text-orange-500 transition text-xs sm:text-base line-clamp-1">Dimsum bukan Dishub</h4>
+                <p class="text-xs sm:text-sm font-extrabold text-orange-500 mt-0.5">Rp20.000</p>
+              </div>
+            </div>
+            <div class="mt-3">
+              <button class="w-full bg-zinc-50 group-hover:bg-orange-500 group-hover:text-white text-zinc-600 py-2 rounded-xl text-xs font-bold transition duration-200 text-center">
+                + Beli
+              </button>
+            </div>
+          </div>
+
+          <div class="group border border-zinc-100 rounded-2xl p-2 sm:p-3 shadow-sm hover:shadow-md transition duration-300 cursor-pointer bg-white flex flex-col justify-between"
+            data-aos="fade-up" data-aos-delay="400" onclick="openModal('Nasi Goreng Spesial', 20000, 'img/menu/nasigoreng.webp', true)">
+            <div>
+              <div class="overflow-hidden rounded-xl h-28 sm:h-40 bg-zinc-50 relative">
+                <img src="img/menu/nasigoreng.webp" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <span class="absolute top-2 right-2 bg-zinc-900/80 backdrop-blur-sm text-orange-400 text-[9px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md">🍳 + Telor</span>
+              </div>
+              <div class="mt-2 px-0.5">
+                <h4 class="font-bold text-zinc-900 group-hover:text-orange-500 transition text-xs sm:text-base line-clamp-1">Nasi Goreng Spesial</h4>
+                <p class="text-xs sm:text-sm font-extrabold text-orange-500 mt-0.5">Rp20.000</p>
+              </div>
+            </div>
+            <div class="mt-3">
+              <button class="w-full bg-zinc-50 group-hover:bg-orange-500 group-hover:text-white text-zinc-600 py-2 rounded-xl text-xs font-bold transition duration-200 text-center">
+                + Beli
+              </button>
+            </div>
+          </div>
+
+          <div class="group border border-zinc-100 rounded-2xl p-2 sm:p-3 shadow-sm hover:shadow-md transition duration-300 cursor-pointer bg-white flex flex-col justify-between"
+            data-aos="fade-up" data-aos-delay="500" onclick="openModal('Mie Pedas Korea Utara', 17000, 'img/menu/miepedas.webp', true)">
+            <div>
+              <div class="overflow-hidden rounded-xl h-28 sm:h-40 bg-zinc-50 relative">
+                <img src="img/menu/miepedas.webp" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <span class="absolute top-2 right-2 bg-zinc-900/80 backdrop-blur-sm text-red-400 text-[9px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md">🌶️ Nendang</span>
+              </div>
+              <div class="mt-2 px-0.5">
+                <h4 class="font-bold text-zinc-900 group-hover:text-orange-500 transition text-xs sm:text-base line-clamp-1">Mie Pedas Korea Utara</h4>
+                <p class="text-xs sm:text-sm font-extrabold text-orange-500 mt-0.5">Rp17.000</p>
+              </div>
+            </div>
+            <div class="mt-3">
+              <button class="w-full bg-zinc-50 group-hover:bg-orange-500 group-hover:text-white text-zinc-600 py-2 rounded-xl text-xs font-bold transition duration-200 text-center">
+                + Beli
+              </button>
+            </div>
+          </div>
+
+          <div class="group border border-zinc-100 rounded-2xl p-2 sm:p-3 shadow-sm hover:shadow-md transition duration-300 cursor-pointer bg-white flex flex-col justify-between"
+            data-aos="fade-up" onclick="openModal('Es Teh Teteh Cantik', 8000, 'img/menu/esteh.jpg', false)">
+            <div>
+              <div class="overflow-hidden rounded-xl h-28 sm:h-40 bg-zinc-50 relative">
+                <img src="img/menu/esteh.jpg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <span class="absolute top-2 right-2 bg-zinc-900/80 backdrop-blur-sm text-teal-400 text-[9px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md">❄️ Seger Pol</span>
+              </div>
+              <div class="mt-2 px-0.5">
+                <h4 class="font-bold text-zinc-900 group-hover:text-orange-500 transition text-xs sm:text-base line-clamp-1">Es Teh Teteh Cantik</h4>
+                <p class="text-xs sm:text-sm font-extrabold text-orange-500 mt-0.5">Rp8.000</p>
+              </div>
+            </div>
+            <div class="mt-3">
+              <button class="w-full bg-zinc-50 group-hover:bg-teal-500 group-hover:text-white text-zinc-600 py-2 rounded-xl text-xs font-bold transition duration-200 text-center">
+                + Beli
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+</section>
+
+  <section id="promo" class="py-24 px-6 bg-amber-50/40 relative overflow-hidden">
+    <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-orange-500/5 rounded-full blur-2xl"></div>
+
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+
+      <div class="relative group" data-aos="fade-up">
+        <div
+          class="absolute -top-3 -left-3 bg-red-500 text-white text-xs font-black px-4 py-2 rounded-xl uppercase tracking-wider shadow-md z-10 rotate-[-4deg]">
+          Spesial Hari Ini! ⚡
+        </div>
+
+        <div class="overflow-hidden rounded-3xl shadow-lg border-4 border-white bg-zinc-100">
+          <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092"
+            class="rounded-2xl object-cover w-full h-[320px] sm:h-[360px] group-hover:scale-105 transition duration-500 ease-out">
+        </div>
+
+        <div
+          class="absolute -bottom-4 right-4 bg-zinc-900 text-white p-4 rounded-2xl shadow-xl max-w-[220px] border border-zinc-800"
+          data-aos="zoom-in" data-aos-delay="400">
+          <p class="text-[10px] text-zinc-400 uppercase tracking-widest font-bold">Kode Kuput:</p>
+          <p class="text-sm font-mono font-black text-orange-400 tracking-wider mt-0.5">MAKANKENYANG</p>
+        </div>
+      </div>
+
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-red-500 bg-red-50 px-2.5 py-1 rounded-md">
+          Gajian Hemat / Promo Terbatas
+        </span>
+
+        <h3 class="text-3xl md:text-4xl font-black tracking-tight text-zinc-900 leading-tight mt-3" data-aos="fade-up">
+          Makan Banyak Tetep Irit,<br>
+          <span class="text-orange-500">Diskon 20% All Menu!</span>
+        </h3>
+
+        <p class="mt-4 text-zinc-600 leading-relaxed text-sm md:text-base" data-aos="fade-up">
+          Lagi mager keluar atau pengen makan enak bareng temen? Pas banget! Khusus pemesanan via WhatsApp hari ini,
+          kamu langsung dapet potongan 20% tanpa minimal jajan. Yuk klaim vouchernya sekarang sebelum kehabisan porsi
+          hari ini!
+        </p>
+
+        <div class="mt-8" data-aos="fade-up">
+          <a href="#menu"
+            class="inline-flex items-center gap-3 bg-zinc-900 hover:bg-orange-500 text-white px-7 py-3.5 rounded-xl text-sm font-bold shadow-lg shadow-zinc-900/10 hover:shadow-orange-500/20 transition duration-200 transform active:scale-95">
+            <span>Sikat Promonya Sekarang</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="how-to-order" class="py-24 px-6 bg-amber-50/20 border-t border-b border-zinc-100">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center max-w-xl mx-auto mb-16">
+        <span
+          class="text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-100/60 px-2.5 py-1 rounded-md">
+          Alur Pengiriman
+        </span>
+        <h3 class="text-3xl font-black tracking-tight text-zinc-900 mt-3" data-aos="fade-up">
+          Cara Pesan <span class="text-orange-500 font-serif italic font-normal">Lewat WhatsApp</span>
+        </h3>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-8 relative">
+
+        <div
+          class="bg-white p-6 rounded-2xl border border-zinc-100 shadow-sm hover:shadow-md transition duration-300 group relative"
+          data-aos="fade-up" data-aos-delay="200">
+          <div
+            class="w-14 h-14 bg-orange-50 rounded-xl flex items-center justify-center text-2xl mb-5 group-hover:bg-orange-500 transition duration-300 group-hover:scale-110 transform">
+            🍱
+          </div>
+          <h4 class="font-bold text-zinc-900 text-lg">1. Pilih Menu & Level</h4>
+          <p class="text-sm text-zinc-500 mt-2 leading-relaxed">
+            Klik menu yang kamu pengen, atur porsi, dan tentukan level pedasnya biar sesuai selera kamu.
+          </p>
+        </div>
+
+        <div
+          class="bg-white p-6 rounded-2xl border border-zinc-100 shadow-sm hover:shadow-md transition duration-300 group relative"
+          data-aos="fade-up" data-aos-delay="300">
+          <div
+            class="w-14 h-14 bg-orange-50 rounded-xl flex items-center justify-center text-2xl mb-5 group-hover:bg-orange-500 transition duration-300 group-hover:scale-110 transform">
+            📍
+          </div>
+          <h4 class="font-bold text-zinc-900 text-lg">2. Isi Alamat Rumah</h4>
+          <p class="text-sm text-zinc-500 mt-2 leading-relaxed">
+            Buka keranjang, isi nama dan alamat lengkap. Kasih catatan patokan rumah biar kurir gak nyasar.
+          </p>
+        </div>
+
+        <div
+          class="bg-white p-6 rounded-2xl border border-zinc-100 shadow-sm hover:shadow-md transition duration-300 group relative"
+          data-aos="fade-up" data-aos-delay="400">
+          <div
+            class="w-14 h-14 bg-orange-50 rounded-xl flex items-center justify-center text-2xl mb-5 group-hover:bg-orange-500 transition duration-300 group-hover:scale-110 transform">
+            🛵
+          </div>
+          <h4 class="font-bold text-zinc-900 text-lg">3. Kirim & Tunggu Makanan</h4>
+          <p class="text-sm text-zinc-500 mt-2 leading-relaxed">
+            Klik tombol chat WA, kirim pesanan otomatisnya, terus tinggal duduk manis tunggu makanan dianter!
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="testimoni" class="py-24 px-6 bg-white relative overflow-hidden">
+    <div class="absolute top-1/2 left-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl -z-10"></div>
+
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-wider text-green-600 bg-green-50 px-2.5 py-1 rounded-md">
+          💬 Kata Mereka
+        </span>
+        <h3 class="text-3xl font-black tracking-tight text-zinc-900 mt-3" data-aos="fade-up">
+          Ulasan Jujur dari <span class="text-orange-500 font-serif italic font-normal">Pelanggan Setia</span>
+        </h3>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div
+          class="border border-zinc-100 rounded-3xl p-6 shadow-sm hover:shadow-md transition duration-300 bg-zinc-50/50 flex flex-col justify-between"
+          data-aos="fade-up" data-aos-delay="100">
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <div class="flex text-amber-400 gap-0.5 text-xs">⭐⭐⭐⭐⭐</div>
+              <span class="text-[10px] bg-orange-100 text-orange-700 font-semibold px-2 py-0.5 rounded-md">🍜 Baso
+                Mangprang</span>
+            </div>
+            <p class="text-zinc-700 text-sm leading-relaxed font-medium">
+              "Gila sih basonya juara banget! Pedesnya nendang tapi gurih kalbunya dapet, bukan cuma modal pedas cabe
+              doang. Pas nyampe rumah kuahnya juga masih ngebul poll. Recommended!"
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-3 border-t border-zinc-100 pt-4">
+            <div
+              class="w-10 h-10 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold text-sm shadow-sm">
+              AW</div>
+            <div>
+              <h5 class="font-bold text-zinc-900 text-sm">Andi Wijaya</h5>
+              <p class="text-[11px] text-zinc-400">@andiwjy_ • Delivery WA</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="border border-zinc-100 rounded-3xl p-6 shadow-sm hover:shadow-md transition duration-300 bg-zinc-50/50 flex flex-col justify-between"
+          data-aos="fade-up" data-aos-delay="200">
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <div class="flex text-amber-400 gap-0.5 text-xs">⭐⭐⭐⭐⭐</div>
+              <span class="text-[10px] bg-orange-100 text-orange-700 font-semibold px-2 py-0.5 rounded-md">🍗 Ayam
+                Geprek Mamat</span>
+            </div>
+            <p class="text-zinc-700 text-sm leading-relaxed font-medium">
+              "Ayam Geprek Mamat porsinya melimpah, ayamnya juicy di dalem garing di luar. Sambel geprek dadakannya
+              fresh banget beneran langsung digerus pas dipesen. Bakal langganan terus ini mah."
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-3 border-t border-zinc-100 pt-4">
+            <div
+              class="w-10 h-10 bg-red-500 text-white rounded-full flex items-center justify-center font-bold text-sm shadow-sm">
+              SR</div>
+            <div>
+              <h5 class="font-bold text-zinc-900 text-sm">Siti Rahma</h5>
+              <p class="text-[11px] text-zinc-400">Kost Anggrek • Pelanggan Tetap</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="border border-zinc-100 rounded-3xl p-6 shadow-sm hover:shadow-md transition duration-300 bg-zinc-50/50 flex flex-col justify-between"
+          data-aos="fade-up" data-aos-delay="300">
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <div class="flex text-amber-400 gap-0.5 text-xs">⭐⭐⭐⭐⭐</div>
+              <span class="text-[10px] bg-orange-100 text-orange-700 font-semibold px-2 py-0.5 rounded-md">🥟 Dimsum +
+                Ramen</span>
+            </div>
+            <p class="text-zinc-700 text-sm leading-relaxed font-medium">
+              "Awalnya iseng nyoba ramen sama dimsumnya, eh ternyata rasanya di luar ekspektasi! Enak parah, kemasannya
+              juga rapi pake thinwall tebel jadi kuahnya aman gak tumpah sama sekali."
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-3 border-t border-zinc-100 pt-4">
+            <div
+              class="w-10 h-10 bg-zinc-800 text-white rounded-full flex items-center justify-center font-bold text-sm shadow-sm">
+              RG</div>
+            <div>
+              <h5 class="font-bold text-zinc-900 text-sm">Rian Gusti</h5>
+              <p class="text-[11px] text-zinc-400">Karyawan • Makan Siang Kantor</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="py-24 px-6 bg-amber-50/10">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-50 px-2.5 py-1 rounded-md">
+          Tanya Jawab
+        </span>
+        <h3 class="text-3xl font-black tracking-tight text-zinc-900 mt-3" data-aos="fade-up">
+          Masih Ragu? <span class="text-orange-500 font-serif italic font-normal">Sering Ditanyain Nih!</span>
+        </h3>
+      </div>
+
+      <div class="space-y-4" data-aos="fade-up" data-aos-delay="200">
+
+        <div class="border border-zinc-100 bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition duration-200">
+          <h4 class="font-bold text-zinc-900 text-base flex items-center gap-2">
+            <span>⏰</span> Buka jam berapa aja? Bisa kirim tiap hari?
+          </h4>
+          <p class="text-sm text-zinc-600 mt-2.5 leading-relaxed pl-7">
+            Kami buka <strong>setiap hari dari jam 10.00 s/d 22.00 WIB</strong>. Semua pesanan beneran dibikin dadakan
+            pas kamu checkout via WA, jadi pas sampe rumah dijamin masih fresh dan anget!
+          </p>
+        </div>
+
+        <div class="border border-zinc-100 bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition duration-200">
+          <h4 class="font-bold text-zinc-900 text-base flex items-center gap-2">
+            <span>🛵</span> Bisa bayar di tempat (COD) gak?
+          </h4>
+          <p class="text-sm text-zinc-600 mt-2.5 leading-relaxed pl-7">
+            Bisa banget! Kamu bisa bayar cash pas kurir nganter makanan ke rumahmu (**sistem COD**), atau kalau mau
+            praktis bisa transfer via Bank dan E-Wallet (Dana/OVO/Gopay) pas beres chat admin WA.
+          </p>
+        </div>
+
+        <div class="border border-zinc-100 bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition duration-200">
+          <h4 class="font-bold text-zinc-900 text-base flex items-center gap-2">
+            <span>💸</span> Ongkirnya berapa? Ada gratis ongkir?
+          </h4>
+          <p class="text-sm text-zinc-600 mt-2.5 leading-relaxed pl-7">
+            Ongkirnya dihitung dari jarak dapur kami ke rumahmu. Tapi tenang, khusus buat kamu yang jarak rumahnya
+            <strong>di bawah 2 KM</strong> dari lokasi kami, dapet <strong>Gratis Ongkir sepuasnya!</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-zinc-950 text-zinc-400 py-16 px-6 border-t border-zinc-900 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10 items-start">
+
+      <div class="md:col-span-1">
+        <h4 class="font-black text-2xl text-white tracking-tight flex items-center gap-2">
+          Ruang<span class="text-orange-500">Makan</span> 🍱
+        </h4>
+        <p class="text-xs text-zinc-500 mt-3 leading-relaxed">
+          Penyelamat lapar harianmu dengan porsi ngenyangin, rasa konsisten juara, dan harga ramah di kantong.
+        </p>
+        <div class="mt-4 text-xs text-zinc-500">
+          <p class="font-semibold text-zinc-400">🕒 Jam Operasional:</p>
+          <p class="mt-1">Setiap Hari: 10:00 - 22:00 WIB</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3 text-sm">
+        <p class="text-xs font-bold uppercase tracking-wider text-white mb-1">Navigasi</p>
+        <a href="#" class="hover:text-orange-500 transition duration-200 w-fit">Beranda</a>
+        <a href="#menu" class="hover:text-orange-500 transition duration-200 w-fit">Pilih Menu Kuliner</a>
+        <a href="#how-to-order" class="hover:text-orange-500 transition duration-200 w-fit">Cara Order WA</a>
+        <a href="#faq" class="hover:text-orange-500 transition duration-200 w-fit">Tanya Jawab (FAQ)</a>
+      </div>
+
+      <div class="text-sm">
+        <p class="text-xs font-bold uppercase tracking-wider text-white mb-2">Hubungi Kami</p>
+        <p class="text-zinc-500 text-xs leading-relaxed">Ada pesanan khusus dalam jumlah banyak untuk acara/syukuran?
+          Chat admin langsung via tombol WhatsApp di atas.</p>
+        <p class="text-[11px] text-zinc-600 mt-6 pt-6 border-t border-zinc-900">
+          © 2026 RuangMakan • Dibuat dengan rasa lapar 🔥
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <div id="modal" class="fixed inset-0 hidden items-center justify-center p-4 z-[9999]">
+    <div id="modalBackdrop"
+      class="absolute inset-0 bg-zinc-950/60 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+
+    <div id="modalCard"
+      class="relative bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl transition-all duration-300 transform scale-95 opacity-0 max-h-[92vh] overflow-y-auto border border-zinc-100 mt-20">
+
+      <button onclick="closeModal()"
+        class="absolute top-4 right-4 z-10 bg-white/80 backdrop-blur-md text-zinc-700 hover:bg-red-50 hover:text-red-500 p-2 rounded-full shadow-sm transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+          stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="relative overflow-hidden rounded-2xl mb-4 bg-zinc-50">
+        <img id="modalImg" class="w-full h-52 object-cover transition duration-500">
+      </div>
+
+      <div class="mb-5 px-0.5">
+        <h3 id="modalTitle" class="text-xl font-black tracking-tight text-zinc-900 leading-tight"></h3>
+        <p id="modalPrice" class="text-lg font-extrabold text-orange-500 mt-1"></p>
+      </div>
+
+      <div id="spicySection" class="mb-6 bg-zinc-50/70 border border-zinc-100 p-3.5 rounded-2xl hidden">
+        <label class="text-[11px] font-black text-zinc-500 uppercase tracking-wider block mb-2.5">🌶️ Sesuaikan Level
+          Pedas</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="selectLevel(this, 'Normal')"
+            class="level-btn active text-xs font-bold py-2 px-3 border rounded-xl bg-white text-zinc-700 hover:border-orange-500 transition text-left flex items-center justify-between">
+            <span>0 (Normal)</span>
+            <span class="text-sm opacity-60">🍃</span>
+          </button>
+          <button onclick="selectLevel(this, 'Pedas 1')"
+            class="level-btn text-xs font-bold py-2 px-3 border rounded-xl bg-white text-zinc-700 hover:border-orange-500 transition text-left flex items-center justify-between">
+            <span>Level 1</span>
+            <span class="text-sm">🌶️</span>
+          </button>
+          <button onclick="selectLevel(this, 'Pedas 2')"
+            class="level-btn text-xs font-bold py-2 px-3 border rounded-xl bg-white text-zinc-700 hover:border-orange-500 transition text-left flex items-center justify-between">
+            <span>Level 2</span>
+            <span class="text-sm">🌶️🌶️</span>
+          </button>
+          <button onclick="selectLevel(this, 'Pedas 3')"
+            class="level-btn text-xs font-bold py-2 px-3 border rounded-xl bg-white text-zinc-700 hover:border-orange-500 transition text-left flex items-center justify-between">
+            <span>Level 3</span>
+            <span class="text-sm">🔥</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mb-6 flex items-center justify-between border-t border-b border-zinc-100 py-3.5 px-0.5">
+        <div>
+          <span class="text-sm font-bold text-zinc-800 block">Jumlah Porsi</span>
+          <span class="text-[11px] text-zinc-400 block mt-0.5">Mau beli berapa porsi nih?</span>
+        </div>
+        <div class="flex items-center gap-1 bg-zinc-100/80 p-1 rounded-xl border border-zinc-200/40">
+          <button onclick="minusQty()"
+            class="w-8 h-8 flex items-center justify-center bg-white text-zinc-700 rounded-lg font-black text-sm hover:bg-orange-50 shadow-sm active:scale-90 transition">-</button>
+          <span id="qty" class="w-9 text-center font-black text-sm text-zinc-800">1</span>
+          <button onclick="plusQty()"
+            class="w-8 h-8 flex items-center justify-center bg-white text-zinc-700 rounded-lg font-black text-sm hover:bg-orange-50 shadow-sm active:scale-90 transition">+</button>
+        </div>
+      </div>
+
+      <div class="flex gap-3">
+        <button onclick="addFromModal()"
+          class="w-full bg-orange-500 hover:bg-orange-600 text-white py-3.5 rounded-xl text-sm font-bold shadow-lg shadow-orange-500/20 active:scale-[0.98] transition duration-200 text-center flex items-center justify-center gap-2">
+          <span>Masukkan ke Keranjang</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="fixed bottom-6 right-6 z-50">
+    <button onclick="openCart()"
+      class="relative bg-zinc-950 hover:bg-orange-500 text-white w-14 h-14 flex items-center justify-center rounded-2xl shadow-xl shadow-zinc-950/20 hover:shadow-orange-500/30 transition-all duration-300 group hover:scale-105 active:scale-95 animate-bounce-subtle">
+      <span class="text-xl transition-transform group-hover:scale-110 group-hover:rotate-6">🛍️</span>
+
+      <span id="cartCount"
+        class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] font-black w-5 h-5 flex items-center justify-center rounded-xl border-2 border-zinc-950 group-hover:border-orange-500 transition-colors duration-300 shadow">
+        0
+      </span>
+    </button>
+  </div>
+
+  <div id="cartPopup" class="fixed inset-0 hidden z-[9999]">
+    <div id="cartBackdrop"
+      class="absolute inset-0 bg-zinc-950/60 backdrop-blur-sm opacity-0 transition-opacity duration-300"
+      onclick="closeCart()"></div>
+
+    <div id="cartPanel"
+      class="absolute bottom-0 left-0 right-0 max-w-sm mx-auto bg-white rounded-t-[2.5rem] p-5 max-h-[88vh] overflow-y-auto transform transition-transform duration-300 translate-y-full shadow-2xl border-t border-zinc-100">
+
+      <div class="w-12 h-1 bg-zinc-200 rounded-full mx-auto mb-4" onclick="closeCart()"></div>
+
+      <div class="flex justify-between items-center mb-5 border-b border-zinc-100 pb-3">
+        <div>
+          <h3 class="text-lg font-black text-zinc-900 flex items-center gap-1.5">
+            <span>Pesanan Kamu</span> 🍱
+          </h3>
+          <p class="text-[11px] text-zinc-400 mt-0.5">Yuk cek lagi menu makan malammu</p>
+        </div>
+        <button onclick="closeCart()"
+          class="text-zinc-400 hover:bg-red-50 hover:text-red-500 p-2 rounded-xl transition">✕</button>
+      </div>
+
+      <div class="space-y-3 mb-5 bg-zinc-50/80 p-3.5 rounded-2xl border border-zinc-100/70">
+        <div class="flex items-center gap-1.5 border-b border-zinc-200/50 pb-1.5 mb-1">
+          <span class="text-xs">📍</span>
+          <label class="text-[11px] font-black text-zinc-500 uppercase tracking-wider block">Tujuan Pengiriman</label>
+        </div>
+
+        <input id="custName" type="text" placeholder="Pesanan atas nama siapa?" oninput="saveCustomer()"
+          class="w-full bg-white border border-zinc-200 rounded-xl px-3.5 py-2 text-sm font-medium placeholder:text-zinc-400 text-zinc-800 focus:outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100 transition">
+
+        <input id="custAddress" type="text" placeholder="Kirim ke alamat mana lengkapnya?" oninput="saveCustomer()"
+          class="w-full bg-white border border-zinc-200 rounded-xl px-3.5 py-2 text-sm font-medium placeholder:text-zinc-400 text-zinc-800 focus:outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100 transition">
+
+        <textarea id="custNote" placeholder="Patokan rumah / catatan khusus (misal: pager hitam / sambel pisah)"
+          class="w-full bg-white border border-zinc-200 rounded-xl px-3.5 py-2 text-sm font-medium placeholder:text-zinc-400 text-zinc-800 focus:outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100 transition"
+          rows="2"></textarea>
+      </div>
+
+      <div class="mb-2 px-1">
+        <p class="text-[11px] font-black text-zinc-400 uppercase tracking-wider mb-2">Daftar Menu:</p>
+      </div>
+      <div id="cartItems" class="space-y-3 min-h-[60px] max-h-[220px] overflow-y-auto pr-1"></div>
+
+      <div class="mt-5 border-t border-zinc-100 pt-4">
+        <div id="cartTotal" class="space-y-1 text-right mb-5 px-1"></div>
+
+        <button onclick="checkoutWA()"
+          class="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition duration-200 transform active:scale-[0.98]">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 fill-currentColor" viewBox="0 0 24 24">
+            <path
+              d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 12.008 0c3.201.001 6.212 1.244 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 12.004-11.953 12.004-.001 0-.001 0 0 0-1.98-.001-3.924-.488-5.664-1.414L0 24zm6.204-3.692l.344.204c1.614.957 3.473 1.463 5.393 1.464l.006-.001c5.518 0 10.011-4.493 10.014-10.012.002-2.674-1.034-5.187-2.918-7.073-1.884-1.885-4.393-2.921-7.073-2.922C6.46 2.015 1.966 6.509 1.963 12.028c-.001 1.963.513 3.882 1.49 5.608l.224.392-1.002 3.664 3.755-.984z" />
+          </svg>
+          <span>Pesan Sekarang lewat WA</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+
+</html>
